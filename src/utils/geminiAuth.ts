@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 
 import { memoizeWithTTLAsync } from './memoize.js'
 
@@ -49,6 +49,11 @@ function sanitizeCredential(value: string | undefined | null): string | undefine
   return trimmed ? trimmed : undefined
 }
 
+function resolveHomeDir(env: NodeJS.ProcessEnv = process.env): string {
+  const home = sanitizeCredential(env.HOME)
+  return home ? resolve(home) : homedir()
+}
+
 export function getGeminiProjectIdHint(
   env: NodeJS.ProcessEnv = process.env,
 ): string | undefined {
@@ -83,7 +88,7 @@ export function getGeminiAdcCredentialPaths(
     paths.add(explicit)
   }
 
-  paths.add(join(homedir(), '.config', 'gcloud', 'application_default_credentials.json'))
+  paths.add(join(resolveHomeDir(env), '.config', 'gcloud', 'application_default_credentials.json'))
 
   const appData = sanitizeCredential(env.APPDATA)
   if (appData) {
