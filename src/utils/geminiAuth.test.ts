@@ -18,6 +18,7 @@ const originalEnv = {
   GCLOUD_PROJECT: process.env.GCLOUD_PROJECT,
   GOOGLE_PROJECT_ID: process.env.GOOGLE_PROJECT_ID,
   APPDATA: process.env.APPDATA,
+  HOME: process.env.HOME,
 }
 
 function restoreEnv(key: string, value: string | undefined): void {
@@ -41,6 +42,7 @@ afterEach(() => {
   restoreEnv('GCLOUD_PROJECT', originalEnv.GCLOUD_PROJECT)
   restoreEnv('GOOGLE_PROJECT_ID', originalEnv.GOOGLE_PROJECT_ID)
   restoreEnv('APPDATA', originalEnv.APPDATA)
+  restoreEnv('HOME', originalEnv.HOME)
 })
 
 describe('resolveGeminiCredential', () => {
@@ -176,11 +178,12 @@ describe('Gemini auth helpers', () => {
   })
 
   test('only treats existing ADC paths as valid hints', () => {
+    process.env.HOME = '/tmp/openclaude-nonexistent-home'
     process.env.GOOGLE_APPLICATION_CREDENTIALS = existingFilePath
     expect(mayHaveGeminiAdcCredentials(process.env)).toBe(true)
 
     process.env.GOOGLE_APPLICATION_CREDENTIALS = `${existingFilePath}.missing`
-    process.env.APPDATA = undefined
+    delete process.env.APPDATA
     expect(mayHaveGeminiAdcCredentials(process.env)).toBe(false)
   })
 })

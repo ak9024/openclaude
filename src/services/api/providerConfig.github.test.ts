@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
 
 import {
   DEFAULT_GITHUB_MODELS_API_MODEL,
@@ -7,8 +7,36 @@ import {
 } from './providerConfig.js'
 
 const originalUseGithub = process.env.CLAUDE_CODE_USE_GITHUB
+const originalUseOpenai = process.env.CLAUDE_CODE_USE_OPENAI
+const originalOpenaiModel = process.env.OPENAI_MODEL
+const originalOpenaiBaseUrl = process.env.OPENAI_BASE_URL
+
+beforeEach(() => {
+  delete process.env.CLAUDE_CODE_USE_GITHUB
+  delete process.env.CLAUDE_CODE_USE_OPENAI
+  delete process.env.OPENAI_MODEL
+  delete process.env.OPENAI_BASE_URL
+})
 
 afterEach(() => {
+  if (originalUseOpenai === undefined) {
+    delete process.env.CLAUDE_CODE_USE_OPENAI
+  } else {
+    process.env.CLAUDE_CODE_USE_OPENAI = originalUseOpenai
+  }
+
+  if (originalOpenaiModel === undefined) {
+    delete process.env.OPENAI_MODEL
+  } else {
+    process.env.OPENAI_MODEL = originalOpenaiModel
+  }
+
+  if (originalOpenaiBaseUrl === undefined) {
+    delete process.env.OPENAI_BASE_URL
+  } else {
+    process.env.OPENAI_BASE_URL = originalOpenaiBaseUrl
+  }
+
   if (originalUseGithub === undefined) {
     delete process.env.CLAUDE_CODE_USE_GITHUB
   } else {
