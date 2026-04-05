@@ -1,6 +1,6 @@
 {
   "name": "@ak9024/openclaude",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Claude Code opened to any LLM — OpenAI, Gemini, DeepSeek, Ollama, and 200+ models",
   "type": "module",
   "bin": {
@@ -134,7 +134,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://gitlawb.com/z6MkqDnb7Siv3Cwj7pGJq4T5EsUisECqR8KpnDLwcaZq5TPr/openclaude"
+    "url": "https://github.com/ak9024/openclaude"
   },
   "keywords": [
     "claude-code",
